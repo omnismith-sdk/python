@@ -7,7 +7,7 @@ One filter clause. The value shape follows the operator.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **var_field** | **str** | Attribute slug or UUID, a standard field (&#x60;id&#x60;, &#x60;created_at&#x60;, &#x60;updated_at&#x60;, &#x60;external_key&#x60;), or a one-hop path through a reference attribute: &#x60;&lt;reference&gt;.&lt;attribute of its target template&gt;&#x60; (e.g. &#x60;customer.tier&#x60;). | 
-**operator** | **str** | eq, neq, gt, lt, like (case-insensitive substring), not-like, empty, not-empty, in, not-in, between | 
+**operator** | **str** | eq, neq, gt, gte, lt, lte, contains (case-insensitive substring), not_contains, in, not_in, between, is_empty, is_not_empty | 
 **value** | [**EntityFilterValue**](EntityFilterValue.md) |  | [optional] 
 
 ## Example

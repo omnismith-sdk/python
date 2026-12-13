@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **value** | **str** | Display label / value for this choice option. | 
 **sort_order** | **int** | Sorting rank for displaying this option in selection lists (lower numbers appear first). | [optional] [default to 0]
 **id** | **UUID** | Optional explicit UUID for the list item. Generated automatically if omitted. | [optional] 
+**tone** | **str** | Semantic tone for this choice option. | [optional] [default to 'neutral']
 
 ## Example
 

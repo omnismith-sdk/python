@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **attribute_slugs** | **List[str]** | Flat list of attribute slugs to associate with this template by slug resolution. | [optional] 
 **id** | **UUID** | Optional explicit client-generated UUIDv7. Generated automatically if omitted. | [optional] 
 **slug** | **str** | Unique template slug identifier (letters, numbers, underscores). Auto-generated from name if omitted. | [optional] 
+**display_attribute_id** | **UUID** | Optional UUID of a bound displayable dimension attribute (string, number, date, or datetime) used as the record title. | [optional] 
 
 ## Example
 

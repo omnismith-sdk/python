@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **slug** | **str** | Unique template slug identifier | [optional] 
 **name** | **str** | Human-readable template name | 
 **description** | **str** | Template description | [optional] 
+**display_attribute_id** | **UUID** | Explicit bound displayable dimension attribute UUID used as the record title | [optional] 
+**display_attribute_slug** | **str** | Slug of the display attribute, when set | [optional] 
 **attributes** | [**List[TemplateAttributeOverviewResponse]**](TemplateAttributeOverviewResponse.md) | Ordered list of attributes belonging to this template | 
 **rules** | [**List[EntityRuleOverviewResponse]**](EntityRuleOverviewResponse.md) | Business validation rules enforced for this template | 
 **actions** | [**List[EntityActionOverviewResponse]**](EntityActionOverviewResponse.md) | Executable workflow actions and transitions for records of this template | 

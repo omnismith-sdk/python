@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **data_type** | **int** | 0: String, 1: Number, 2: Boolean, 3: Datetime, 4: Date, 5: File, 6: Image, 7: Markdown | [optional] 
 **template_ids** | **List[UUID]** | Array of template UUIDs associated with this attribute | [optional] 
 **reference_config** | [**AttributeResponseReferenceConfig**](AttributeResponseReferenceConfig.md) |  | [optional] 
+**list_items** | [**List[ListItemResponse]**](ListItemResponse.md) | Selectable choice options for List (2) attributes (omitted for non-list attributes) | [optional] 
 **created_at** | **datetime** | Creation timestamp | [optional] 
 **updated_at** | **datetime** | Last update timestamp | [optional] 
 **deleted_at** | **datetime** | Deletion timestamp if soft-deleted | [optional] 

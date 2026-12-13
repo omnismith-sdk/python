@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **resource_id** | **str** | Target resource identifier (UUID) | [optional] 
 **value** | **str** | Summary description or serialized payload of the mutation | [optional] 
 **author_email** | **str** | Email of the authenticated user who initiated the action | [optional] 
+**actor** | [**ActorResponse**](ActorResponse.md) |  | [optional] 
 **correlation_id** | **str** | Distributed tracing correlation identifier | [optional] 
 
 ## Example

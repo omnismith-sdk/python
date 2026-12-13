@@ -1,6 +1,6 @@
 # EntityFilterValue
 
-A string for eq / neq / gt / lt / like / not-like; a non-empty list of strings for in / not-in; exactly `[lower, upper]` (inclusive) for between; omitted for empty / not-empty. List and reference attributes compare the stored id, never the label.
+A string for eq / neq / gt / gte / lt / lte / contains / not_contains; a non-empty list of strings for in / not_in; exactly `[lower, upper]` (inclusive) for between; omitted for is_empty / is_not_empty. List and reference attributes compare the stored id, never the label.
 
 ## Properties
 

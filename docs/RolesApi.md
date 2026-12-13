@@ -854,7 +854,7 @@ void (empty response body)
 
 Set role entity-access scopes
 
-Replaces row-level entity access scopes for the role. Conditions filter entity visibility based on field/attribute comparisons (operators: eq, neq, gt, lt, like, not-like, empty, not-empty).
+Replaces row-level entity access scopes for the role. Conditions filter entity visibility based on field/attribute comparisons (operators: eq, neq, gt, gte, lt, lte, contains, not_contains, is_empty, is_not_empty).
 
 ### Example
 

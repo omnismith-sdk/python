@@ -9,7 +9,9 @@ Method | HTTP request | Description
 [**get_jwks**](OAuthApi.md#get_jwks) | **GET** /.well-known/jwks.json | Get JSON Web Key Set
 [**get_o_auth_authorize_info**](OAuthApi.md#get_o_auth_authorize_info) | **GET** /oauth/authorize/info | Get OAuth Authorization Consent Screen Info
 [**get_o_auth_server_metadata**](OAuthApi.md#get_o_auth_server_metadata) | **GET** /.well-known/oauth-authorization-server | Get OAuth Authorization Server Metadata
+[**list_authorized_o_auth_clients**](OAuthApi.md#list_authorized_o_auth_clients) | **GET** /oauth/authorized-clients | List authorized OAuth clients for the current user
 [**register_o_auth_client**](OAuthApi.md#register_o_auth_client) | **POST** /oauth/register | Register Dynamic OAuth Client
+[**revoke_authorized_o_auth_client**](OAuthApi.md#revoke_authorized_o_auth_client) | **DELETE** /oauth/authorized-clients/{clientId} | Revoke all grants for an authorized OAuth client
 [**revoke_o_auth_token**](OAuthApi.md#revoke_o_auth_token) | **POST** /oauth/revoke | Revoke OAuth Token
 
 
@@ -385,6 +387,81 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **list_authorized_o_auth_clients**
+> ListAuthorizedOAuthClients200Response list_authorized_o_auth_clients()
+
+List authorized OAuth clients for the current user
+
+Lists every external OAuth/MCP client that currently holds active grants or refresh tokens for the authenticated user across all projects.
+
+### Example
+
+* Bearer (JWT) Authentication (bearerAuth):
+
+```python
+import omnismith_sdk
+from omnismith_sdk.models.list_authorized_o_auth_clients200_response import ListAuthorizedOAuthClients200Response
+from omnismith_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.omnismith.io/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = omnismith_sdk.Configuration(
+    host = "https://api.omnismith.io/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (JWT): bearerAuth
+configuration = omnismith_sdk.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with omnismith_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = omnismith_sdk.OAuthApi(api_client)
+
+    try:
+        # List authorized OAuth clients for the current user
+        api_response = api_instance.list_authorized_o_auth_clients()
+        print("The response of OAuthApi->list_authorized_o_auth_clients:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling OAuthApi->list_authorized_o_auth_clients: %s\n" % e)
+```
+
+
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**ListAuthorizedOAuthClients200Response**](ListAuthorizedOAuthClients200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Active authorized OAuth clients for the authenticated user |  -  |
+**401** | Unauthorized |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **register_o_auth_client**
 > RegisterOAuthClient201Response register_o_auth_client(register_o_auth_client_request)
 
@@ -452,6 +529,83 @@ No authorization required
 |-------------|-------------|------------------|
 **201** | Client registered successfully |  -  |
 **400** | Invalid client registration parameters |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **revoke_authorized_o_auth_client**
+> revoke_authorized_o_auth_client(client_id)
+
+Revoke all grants for an authorized OAuth client
+
+Revokes all active refresh tokens and invalidates unused authorization codes issued to the specified OAuth client for the authenticated user.
+
+### Example
+
+* Bearer (JWT) Authentication (bearerAuth):
+
+```python
+import omnismith_sdk
+from omnismith_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.omnismith.io/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = omnismith_sdk.Configuration(
+    host = "https://api.omnismith.io/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (JWT): bearerAuth
+configuration = omnismith_sdk.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with omnismith_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = omnismith_sdk.OAuthApi(api_client)
+    client_id = 'omni_client_0195a8f2c3e471238000000000000001' # str | OAuth client identifier to revoke
+
+    try:
+        # Revoke all grants for an authorized OAuth client
+        api_instance.revoke_authorized_o_auth_client(client_id)
+    except Exception as e:
+        print("Exception when calling OAuthApi->revoke_authorized_o_auth_client: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **client_id** | **str**| OAuth client identifier to revoke | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**204** | OAuth client grants revoked |  -  |
+**401** | Unauthorized |  -  |
+**404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

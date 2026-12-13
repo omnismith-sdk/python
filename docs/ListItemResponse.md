@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **attribute_id** | **UUID** | UUID of the parent List attribute | [optional] 
 **value** | **str** | Display label / choice value | [optional] 
 **sort_order** | **int** | Display sorting rank (lower numbers first) | [optional] 
+**tone** | **str** | Semantic tone for this choice option | [optional] 
 
 ## Example
 

@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **value** | **str** | Updated display value / label for this list item. | 
 **sort_order** | **int** | Updated display sorting rank (lower numbers appear first). | [optional] [default to 0]
+**tone** | **str** | Semantic tone for this choice option. | [optional] [default to 'neutral']
 
 ## Example
 

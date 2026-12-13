@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **var_field** | **str** |  | 
 **operator** | **str** |  | 
-**value** | **str** |  | [optional] 
+**value** | [**CreateDashboardBlockRequestConfigFiltersInnerValue**](CreateDashboardBlockRequestConfigFiltersInnerValue.md) |  | [optional] 
 **is_active** | **bool** |  | [optional] [default to True]
 
 ## Example

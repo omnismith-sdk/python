@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **UUID** | List option UUID | 
 **value** | **str** | Option display value / choice label | 
+**tone** | **str** | Semantic tone for this choice option | 
 
 ## Example
 

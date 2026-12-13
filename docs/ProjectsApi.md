@@ -413,7 +413,7 @@ Name | Type | Description  | Notes
 
 Invite user to project by email
 
-Invites a user to join a project using their email address. If the user exists, they are immediately assigned to the project with the specified role. If the user does not exist, a pending invitation will be created (future functionality).
+Invites a user to join a project using their email address. If the user exists, the API assigns the user to the project with the specified role at once. If the user was not an active member before, the API sends an invitation email to the user. If the user is an active member, the API only changes the role and sends no email. If no user has the email address, the API returns 404.
 
 ### Example
 

@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **attribute_ids** | **List[UUID]** | Flat list of attribute UUIDs to associate. | [optional] 
 **attribute_slugs** | **List[str]** | Flat list of attribute slugs to associate. | [optional] 
 **slug** | **str** | New unique slug identifier within the project. | [optional] 
+**display_attribute_id** | **UUID** | Optional UUID of a bound displayable dimension attribute (string, number, date, or datetime) used as the record title. Omit to keep current value; send null to clear. | [optional] 
 
 ## Example
 

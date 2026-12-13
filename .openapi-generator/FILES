@@ -7,6 +7,7 @@ README.md
 docs/AccessTokenResponse.md
 docs/AccessTokensApi.md
 docs/ActionLayoutResponse.md
+docs/ActorResponse.md
 docs/AddInboundEndpointSecretRequest.md
 docs/AddListItemRequest.md
 docs/AggregateEntities200Response.md
@@ -27,6 +28,7 @@ docs/AttributesApi.md
 docs/AuditLogApi.md
 docs/AuditLogResponse.md
 docs/AuthApi.md
+docs/AuthorizedOAuthClientResponse.md
 docs/AutomationAction.md
 docs/AutomationAutomationsApi.md
 docs/AutomationExecutionResponse.md
@@ -71,6 +73,7 @@ docs/CreateDashboardBlockRequest.md
 docs/CreateDashboardBlockRequestConfig.md
 docs/CreateDashboardBlockRequestConfigAggregationsInner.md
 docs/CreateDashboardBlockRequestConfigFiltersInner.md
+docs/CreateDashboardBlockRequestConfigFiltersInnerValue.md
 docs/CreateDashboardRequest.md
 docs/CreateDashboardRequestConfig.md
 docs/CreateEntity201Response.md
@@ -175,6 +178,7 @@ docs/ListAccessTokens200Response.md
 docs/ListAttributeItems200Response.md
 docs/ListAttributes200Response.md
 docs/ListAuditLogs200Response.md
+docs/ListAuthorizedOAuthClients200Response.md
 docs/ListAutomationExecutions200Response.md
 docs/ListAutomationTimers200Response.md
 docs/ListAvailablePermissions200Response.md
@@ -189,6 +193,7 @@ docs/ListMarketplaceKeywords200Response.md
 docs/ListMarketplaceKeywords200ResponseDataInner.md
 docs/ListNotificationChannels200Response.md
 docs/ListOptionOverviewResponse.md
+docs/ListProjectInboundEndpoints200Response.md
 docs/ListProjectUsers200Response.md
 docs/ListProjects200Response.md
 docs/ListPushDevices200Response.md
@@ -218,6 +223,8 @@ docs/PortalUrlResponse.md
 docs/PreviewInboundMapping200Response.md
 docs/PreviewInboundMapping200ResponseItemsInner.md
 docs/PreviewInboundMappingRequest.md
+docs/ProjectInboundEndpointResponse.md
+docs/ProjectInboundEndpointResponseLastDelivery.md
 docs/ProjectResponse.md
 docs/ProjectSchemaResponse.md
 docs/ProjectUserResponse.md
@@ -333,6 +340,8 @@ docs/ValidationErrorResponseViolationsInner.md
 docs/ValidationErrorResponseViolationsInnerRule.md
 docs/WorkspaceDetailsResponse.md
 docs/WorkspaceResponse.md
+docs/WorkspaceViewFilter.md
+docs/WorkspaceViewFilterValue.md
 docs/WorkspaceViewResponse.md
 docs/WorkspaceViewResponseSort.md
 docs/WorkspacesApi.md
@@ -371,6 +380,7 @@ omnismith_sdk/exceptions.py
 omnismith_sdk/models/__init__.py
 omnismith_sdk/models/access_token_response.py
 omnismith_sdk/models/action_layout_response.py
+omnismith_sdk/models/actor_response.py
 omnismith_sdk/models/add_inbound_endpoint_secret_request.py
 omnismith_sdk/models/add_list_item_request.py
 omnismith_sdk/models/aggregate_entities200_response.py
@@ -388,6 +398,7 @@ omnismith_sdk/models/attribute_overview_response.py
 omnismith_sdk/models/attribute_response.py
 omnismith_sdk/models/attribute_response_reference_config.py
 omnismith_sdk/models/audit_log_response.py
+omnismith_sdk/models/authorized_o_auth_client_response.py
 omnismith_sdk/models/automation_action.py
 omnismith_sdk/models/automation_execution_response.py
 omnismith_sdk/models/automation_execution_response_action_results_inner.py
@@ -427,6 +438,7 @@ omnismith_sdk/models/create_dashboard_block_request.py
 omnismith_sdk/models/create_dashboard_block_request_config.py
 omnismith_sdk/models/create_dashboard_block_request_config_aggregations_inner.py
 omnismith_sdk/models/create_dashboard_block_request_config_filters_inner.py
+omnismith_sdk/models/create_dashboard_block_request_config_filters_inner_value.py
 omnismith_sdk/models/create_dashboard_request.py
 omnismith_sdk/models/create_dashboard_request_config.py
 omnismith_sdk/models/create_entity201_response.py
@@ -523,6 +535,7 @@ omnismith_sdk/models/list_access_tokens200_response.py
 omnismith_sdk/models/list_attribute_items200_response.py
 omnismith_sdk/models/list_attributes200_response.py
 omnismith_sdk/models/list_audit_logs200_response.py
+omnismith_sdk/models/list_authorized_o_auth_clients200_response.py
 omnismith_sdk/models/list_automation_executions200_response.py
 omnismith_sdk/models/list_automation_timers200_response.py
 omnismith_sdk/models/list_available_permissions200_response.py
@@ -537,6 +550,7 @@ omnismith_sdk/models/list_marketplace_keywords200_response.py
 omnismith_sdk/models/list_marketplace_keywords200_response_data_inner.py
 omnismith_sdk/models/list_notification_channels200_response.py
 omnismith_sdk/models/list_option_overview_response.py
+omnismith_sdk/models/list_project_inbound_endpoints200_response.py
 omnismith_sdk/models/list_project_users200_response.py
 omnismith_sdk/models/list_projects200_response.py
 omnismith_sdk/models/list_push_devices200_response.py
@@ -564,6 +578,8 @@ omnismith_sdk/models/portal_url_response.py
 omnismith_sdk/models/preview_inbound_mapping200_response.py
 omnismith_sdk/models/preview_inbound_mapping200_response_items_inner.py
 omnismith_sdk/models/preview_inbound_mapping_request.py
+omnismith_sdk/models/project_inbound_endpoint_response.py
+omnismith_sdk/models/project_inbound_endpoint_response_last_delivery.py
 omnismith_sdk/models/project_response.py
 omnismith_sdk/models/project_schema_response.py
 omnismith_sdk/models/project_user_response.py
@@ -674,6 +690,8 @@ omnismith_sdk/models/validation_error_response_violations_inner.py
 omnismith_sdk/models/validation_error_response_violations_inner_rule.py
 omnismith_sdk/models/workspace_details_response.py
 omnismith_sdk/models/workspace_response.py
+omnismith_sdk/models/workspace_view_filter.py
+omnismith_sdk/models/workspace_view_filter_value.py
 omnismith_sdk/models/workspace_view_response.py
 omnismith_sdk/models/workspace_view_response_sort.py
 omnismith_sdk/py.typed
@@ -687,6 +705,7 @@ test/__init__.py
 test/test_access_token_response.py
 test/test_access_tokens_api.py
 test/test_action_layout_response.py
+test/test_actor_response.py
 test/test_add_inbound_endpoint_secret_request.py
 test/test_add_list_item_request.py
 test/test_aggregate_entities200_response.py
@@ -707,6 +726,7 @@ test/test_attributes_api.py
 test/test_audit_log_api.py
 test/test_audit_log_response.py
 test/test_auth_api.py
+test/test_authorized_o_auth_client_response.py
 test/test_automation_action.py
 test/test_automation_automations_api.py
 test/test_automation_execution_response.py
@@ -751,6 +771,7 @@ test/test_create_dashboard_block_request.py
 test/test_create_dashboard_block_request_config.py
 test/test_create_dashboard_block_request_config_aggregations_inner.py
 test/test_create_dashboard_block_request_config_filters_inner.py
+test/test_create_dashboard_block_request_config_filters_inner_value.py
 test/test_create_dashboard_request.py
 test/test_create_dashboard_request_config.py
 test/test_create_entity201_response.py
@@ -855,6 +876,7 @@ test/test_list_access_tokens200_response.py
 test/test_list_attribute_items200_response.py
 test/test_list_attributes200_response.py
 test/test_list_audit_logs200_response.py
+test/test_list_authorized_o_auth_clients200_response.py
 test/test_list_automation_executions200_response.py
 test/test_list_automation_timers200_response.py
 test/test_list_available_permissions200_response.py
@@ -869,6 +891,7 @@ test/test_list_marketplace_keywords200_response.py
 test/test_list_marketplace_keywords200_response_data_inner.py
 test/test_list_notification_channels200_response.py
 test/test_list_option_overview_response.py
+test/test_list_project_inbound_endpoints200_response.py
 test/test_list_project_users200_response.py
 test/test_list_projects200_response.py
 test/test_list_push_devices200_response.py
@@ -898,6 +921,8 @@ test/test_portal_url_response.py
 test/test_preview_inbound_mapping200_response.py
 test/test_preview_inbound_mapping200_response_items_inner.py
 test/test_preview_inbound_mapping_request.py
+test/test_project_inbound_endpoint_response.py
+test/test_project_inbound_endpoint_response_last_delivery.py
 test/test_project_response.py
 test/test_project_schema_response.py
 test/test_project_user_response.py
@@ -1013,6 +1038,8 @@ test/test_validation_error_response_violations_inner.py
 test/test_validation_error_response_violations_inner_rule.py
 test/test_workspace_details_response.py
 test/test_workspace_response.py
+test/test_workspace_view_filter.py
+test/test_workspace_view_filter_value.py
 test/test_workspace_view_response.py
 test/test_workspace_view_response_sort.py
 test/test_workspaces_api.py
